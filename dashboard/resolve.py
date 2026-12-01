@@ -13,7 +13,10 @@ from pathlib import Path
 import streamlit as st
 
 from dashboard.db import sqlite_path
-from dashboard.remote import cloud_data_configured, cloud_review_configured, fetch_db_bytes, write_to_temp
+import httpx
+
+from dashboard.remote import (cloud_data_configured, cloud_review_configured, explain_fetch_error, fetch_db_bytes,
+                              write_to_temp)
 
 
 def _secrets() -> dict:
@@ -33,7 +36,11 @@ def _cloud_db_path(owner: str, repo: str, token: str) -> str:
 def resolve_db_path() -> Path:
     secrets = _secrets()
     if cloud_data_configured(secrets):
-        return Path(_cloud_db_path(secrets["GH_REPO_OWNER"], secrets["GH_REPO_NAME"], secrets["GH_DATA_TOKEN"]))
+        try:
+            return Path(_cloud_db_path(secrets["GH_REPO_OWNER"], secrets["GH_REPO_NAME"], secrets["GH_DATA_TOKEN"]))
+        except httpx.HTTPError as exc:  # Streamlit would redact the real reason; show it (never the token)
+            st.error("Could not load the data. " + explain_fetch_error(exc))
+            st.stop()
     return sqlite_path()
 
 

@@ -33,7 +33,7 @@ def fetch_db_bytes(owner: str, repo: str, token: str, path: str = DEFAULT_DB_PAT
     url = CONTENTS_URL.format(owner=owner, repo=repo, path=path)
     resp = get(url, params={"ref": ref},
               headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.raw"},
-              timeout=15)
+              timeout=60)  # the real-data database is several MB
     resp.raise_for_status()
     return resp.content
 
@@ -54,3 +54,20 @@ def trigger_review_workflow(owner: str, repo: str, token: str, incident_id: str,
                timeout=15)
     resp.raise_for_status()
     return resp.status_code
+
+
+def explain_fetch_error(exc: Exception) -> str:
+    """A plain-words reason for a failed database fetch. Never includes the token or the URL."""
+    if isinstance(exc, httpx.HTTPStatusError):
+        code = exc.response.status_code
+        hints = {
+            401: "GitHub rejected the token. GH_DATA_TOKEN in Streamlit Secrets is wrong, expired or revoked.",
+            403: "GitHub refused the request. The token may lack read access to this repo's Contents, or the "
+                 "rate limit was hit.",
+            404: "GitHub could not find the data. Check GH_REPO_OWNER and GH_REPO_NAME in Secrets, that the "
+                 "token can see this repo, and that the `data` branch exists (run the pipeline workflow).",
+        }
+        return f"GitHub answered HTTP {code}. " + hints.get(code, "Open the repo's Actions tab to check the pipeline.")
+    if isinstance(exc, httpx.TimeoutException):
+        return "GitHub took too long to send the database. Reload in a minute."
+    return f"Could not reach GitHub ({type(exc).__name__}). Reload in a minute."

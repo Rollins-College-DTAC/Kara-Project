@@ -75,3 +75,14 @@ def test_trigger_review_workflow_posts_the_right_dispatch_payload():
     assert url == "https://api.github.com/repos/kara/lsoa/actions/workflows/review.yml/dispatches"
     assert body == {"ref": "main", "inputs": {"incident_id": "inc-1", "decision": "release", "reviewer": "KB"}}
     assert headers["Authorization"] == "Bearer tok456"
+
+
+def test_explain_fetch_error_names_the_status_and_never_the_token():
+    import httpx
+    from dashboard.remote import explain_fetch_error
+    req = httpx.Request("GET", "https://api.github.com/repos/o/r/contents/x")
+    for code, word in ((401, "token"), (403, "refused"), (404, "GH_REPO_OWNER")):
+        exc = httpx.HTTPStatusError("x", request=req, response=httpx.Response(code, request=req))
+        msg = explain_fetch_error(exc)
+        assert f"HTTP {code}" in msg and word in msg and "Bearer" not in msg and "api.github.com" not in msg
+    assert "too long" in explain_fetch_error(httpx.ReadTimeout("slow"))
