@@ -71,7 +71,7 @@ def employment_trend_chart(series: dict[str, list], height: int = 360) -> alt.La
         return None
     names = [n for n in series if n != "All schools"]
     palette = ["#1F2F54", "#5C77B4", "#C9A35C", "#C9707B", "#3F8F6B", "#8A6FB0", "#6B7080", "#B9C6E4"]
-    color = alt.Color("series:N", legend=alt.Legend(orient="bottom", title=None),
+    color = alt.Color("series:N", legend=alt.Legend(orient="bottom", title=None, columns=2, symbolLimit=0),
                       scale=alt.Scale(domain=names + (["All schools"] if "All schools" in series else []),
                                       range=palette[:len(names)] + (["#9AA0AE"] if "All schools" in series else [])))
     hover = alt.selection_point(on="mouseover", fields=["series"], nearest=True, empty=False)
