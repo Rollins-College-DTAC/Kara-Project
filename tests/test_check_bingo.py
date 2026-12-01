@@ -26,4 +26,6 @@ def test_every_linked_file_in_the_readme_bingo_card_actually_exists():
     real_links = [link for link in links if link not in ("link", "#")]
     assert real_links, "expected at least one checked square with a real link"
     for link in real_links:
+        if link.startswith("https://"):  # a live app or a workflow run is proof too, checked by hand
+            continue
         assert (ROOT / link).exists(), f"linked proof file does not exist: {link}"

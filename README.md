@@ -13,7 +13,7 @@ The ABA assumes no responsibility for inaccuracies in the data schools report. T
 project, not admissions advice or a ranking. Application status, scholarship offers and
 deadlines on the Compare Schools page are invented samples and labeled that way.
 
-**Live app:** not yet deployed — see [Milestone 6 status](#deployment-status) below.
+**Live app:** [https://kara-project-kdxsw5t3t4fjhddxnrxtgn.streamlit.app](https://kara-project-kdxsw5t3t4fjhddxnrxtgn.streamlit.app) (Streamlit Community Cloud, reading real ABA data from the `data` branch).
 
 ## Architecture
 
@@ -153,8 +153,8 @@ overview video being finished. Nothing is ticked without a real link behind it.
 
 | B: Build & ETL | I: Intelligence (MoE) | N: Numbers | G: Go live | O: Operations |
 | --- | --- | --- | --- | --- |
-| [x] ★ [Agent loop runs every minute](tests/test_generator.py) | [ ] ★ [Jev classifies records](link) | [x] [Descriptive stats with 95% CIs](agent/stats.py) | [x] ★ [Forecast graph with prediction interval](docs/images/analytics_forecast.jpg) | [ ] ★ [Pipeline and tests on GitHub Actions](link) |
-| [x] ★ [File names logged](docs/images/live_run_overview.jpg) | [x] ★ [Claude extracts to a JSON schema](agent/experts/claude.py) | [x] [Hypothesis test](agent/stats.py) | [x] ★ [Stat trigger takes a visible action](docs/images/live_run_overview.jpg) | [ ] ★ [App live on Streamlit Community Cloud](link) |
+| [x] ★ [Agent loop runs every minute](tests/test_generator.py) | [ ] ★ [Jev classifies records](link) | [x] [Descriptive stats with 95% CIs](agent/stats.py) | [x] ★ [Forecast graph with prediction interval](docs/images/analytics_forecast.jpg) | [x] ★ [Pipeline and tests on GitHub Actions](https://github.com/Rollins-College-DTAC/Kara-Project/actions/runs/45521832975) |
+| [x] ★ [File names logged](docs/images/live_run_overview.jpg) | [x] ★ [Claude extracts to a JSON schema](agent/experts/claude.py) | [x] [Hypothesis test](agent/stats.py) | [x] ★ [Stat trigger takes a visible action](docs/images/live_run_overview.jpg) | [x] ★ [App live on Streamlit Community Cloud](https://kara-project-kdxsw5t3t4fjhddxnrxtgn.streamlit.app) |
 | [x] ★ [Raw data landed in TinyDB](agent/land.py) | [x] ★ [MoE router with model-usage view](docs/images/models_moe_swimlane.jpg) | [x] FREE: [Case-study data generator](generator/generate.py) | [x] ★ [Live flow chart](docs/images/live_run_overview.jpg) | [ ] ★ [Claude Routine daily report](link) |
 | [x] ★ [Clean data in SQLite](agent/load.py) | [ ] [Jev vs. Claude on the gold set](link) | [x] [Correlation or regression](docs/images/analytics_forecast.jpg) | [x] ★ [SQL and formulas shown per step](docs/images/load_step_sql.jpg) | [ ] ★ [30-second Claude Motion overview](link) |
 | [ ] [Snowflake warehouse (optional)](link) | [x] [Prompt injection caught and logged](scripts/injection_test.py) | [x] [Anomaly detection](agent/decide.py) | [ ] [Backtest beats the naive baseline](link) | [ ] ★ [Governance docs and human review](link) |

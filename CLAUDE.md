@@ -574,3 +574,12 @@ script downloads them).
   simulated rows) and it loads the profiles once, then one class per minute (10 minutes), pushing
   to the `data` branch after each. Not yet run in the cloud; the local dry run published all
   1,978 school-years with nothing held (largest anomaly z 2.1, below the 3.0 trigger).
+
+## Deployed app URL
+
+https://kara-project-kdxsw5t3t4fjhddxnrxtgn.streamlit.app (Streamlit Community Cloud; repo `Rollins-College-DTAC/Kara-Project`, branch `main`, main file
+`dashboard/app.py`). Verified 2026-12-01 showing real ABA data on Compare Schools. A 401 on the data
+fetch means `GH_DATA_TOKEN` in Streamlit Secrets is wrong or expired: make a new fine-grained token
+(this repo only, Contents read-only) and replace it. The app now shows the HTTP status instead of
+a redacted error. Still to do: `GH_REVIEW_TOKEN`, `REVIEWER_PASSCODE`, a fresh `ANTHROPIC_API_KEY`
+Actions secret (the daily-report workflow fails with 401 until then).
