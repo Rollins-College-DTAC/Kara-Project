@@ -102,7 +102,7 @@ st.markdown(f'<div class="lsc-grid4">{overview}</div>', unsafe_allow_html=True)
 rank_label = "by median LSAT" if REAL else "(sample)"
 real_kwargs = lambda c: (dict(  # noqa: E731
     school_type=profiles[c].school_type, trend=profiles[c].trend, employer_shares=profiles[c].employer_shares,
-    emp_label=f"classes {profiles[c].years[0]}\u2013{profiles[c].years[1]}" if profiles[c].years else "employed",
+    emp_label=f"{profiles[c].years[0]}\u2013{str(profiles[c].years[1])[2:]}" if profiles[c].years else "employed",
     bar_pass=profiles[c].bar_pass_rate, bar_state_avg=profiles[c].bar_state_avg,
     acceptance=profiles[c].acceptance_rate) if REAL else {})
 cards = "".join(school_card(

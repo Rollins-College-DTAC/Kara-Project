@@ -240,7 +240,9 @@ def school_card(*, name: str, code: str, rank: int | None, status: str | None, o
                 bar_state_avg: float | None = None, acceptance: float | None = None) -> str:
     """Real-data cards pass school_type, trend, employer_shares, bar_* and rank_label; the sample-data
     card leaves them out and keeps its application status and offer."""
-    rank_txt = f" \u00b7 Rank #{rank} {rank_label}".rstrip() if rank else ""
+    rank_txt = f"Rank #{rank} {rank_label}".rstrip() if rank else ""
+    if rank_txt and code:
+        rank_txt = f" \u00b7 {rank_txt}"
     kind = f'<div class="lsc-type">{esc(school_type)}</div>' if school_type else ""
     pills = (pill(status, status_tone(status)) if status else "") + (pill(odds, odds_tone(odds)) if odds else "")
     lsat_gpa = f"{lsat:.0f} / {gpa:.2f}" if lsat is not None and gpa is not None else "\u2014"
